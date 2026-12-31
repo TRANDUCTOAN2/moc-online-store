@@ -15,7 +15,7 @@ settings.DEBUG = False
 settings.SECRET_KEY = secrets.token_urlsafe(48)
 settings.TRACKING_SIGNING_KEY = secrets.token_urlsafe(48)
 settings.SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
-settings.ALLOWED_HOSTS = ["127.0.0.1", "localhost", ".vercel.app"]
+settings.ALLOWED_HOSTS = ["127.0.0.1", "localhost", ".vercel.app", ".tmp.now"]
 settings.DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
