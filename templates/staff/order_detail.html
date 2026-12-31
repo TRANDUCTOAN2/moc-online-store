@@ -1,3 +1,0 @@
-{% extends "base.html" %}{% block content %}<h1>Chi tiết đơn hàng</h1><article>{{order.name}} · {{order.phone}} · {{order.address}}</article>{% include "orders/summary.html" %}
-<form method="post" class="row" action="status/">{% csrf_token %}<input name="from_status" type="hidden" value="{{order.status}}">{% for k,v in actions.items %}<button name="to_status" value="{{k}}">Chuyển sang {{v}}</button>{% endfor %}</form>
-{% endblock %}

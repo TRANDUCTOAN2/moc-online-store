@@ -1,5 +1,0 @@
-Django>=5.2.13,<5.3
-psycopg[binary]>=3.2
-Pillow>=11
-dj-database-url
-gunicorn

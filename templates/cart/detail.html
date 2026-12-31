@@ -1,7 +1,0 @@
-{% extends "base.html" %}{% block content %}
-<a href="/#collection">← Tiếp tục mua sắm</a>
-{% if error %}<p role="alert">{{error}}</p>{% endif %}
-<div class="checkout"><div><h1>Giỏ hàng</h1>{% include "cart/lines.html" with edit=True %}</div>
-<div class="panel"><h2>Tóm tắt đơn hàng</h2>{% include "cart/totals.html" %}
-<form method="post" action="/checkout/review/">{% csrf_token %}<button {% if not lines %}disabled{% endif %}>Đặt hàng</button></form>
-<p><small>Thanh toán bằng tiền mặt khi nhận hàng.</small></p></div></div>{% endblock %}
