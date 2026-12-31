@@ -8,7 +8,7 @@ from staff.auth import staff
 
 def test_setup(client, shop, manager):
     call_command("seed_demo")
-    assert Product.objects.count() == 11
+    assert Product.objects.count() == 15
     assert (
         client.post(
             "/staff/login/", {"username": "staff", "password": "test"}

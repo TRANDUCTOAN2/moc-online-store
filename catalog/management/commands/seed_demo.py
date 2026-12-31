@@ -20,6 +20,10 @@ class Command(BaseCommand):
                 ("Nước hoa", 680, 1),
                 ("Áo xanh", 120, 0),
                 ("Áo thun họa tiết", 240, 0),
+                ("Áo trench coat màu kem", 1490, 0),
+                ("Túi bán nguyệt cacao", 790, 1),
+                ("Đầm dài espresso", 980, 0),
+                ("Khăn lụa ngà", 360, 1),
             ]
         ):
             cat, _ = Category.objects.get_or_create(

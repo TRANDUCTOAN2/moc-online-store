@@ -1,12 +1,21 @@
 {% extends "base.html" %}{% load money %}{% block content %}
 {% if not q and not category %}
-<div class="hero" data-slide="0">
-<div class="copy"><div class="eyebrow">Bộ sưu tập mới</div>
-<h1>Nét riêng<br><i>mỗi ngày</i></h1>
-<a class="btn" href="#collection">Khám phá ngay <svg><use href="#arr"/></svg></a></div>
-<div class="slides"><output>01 / 02</output>
+<div class="hero" data-slide="0" aria-label="Bộ sưu tập theo chủ đề">
+<div class="scene visible"><img src="/static/meadow.webp" fetchpriority="high" alt="Áo khoác kem và khăn lụa trong nắng chiều"></div>
+<div class="scene"><img src="/static/campaign.jpg" alt="Thời trang dạo phố"></div>
+<div class="scene"><img src="/static/studio.jpg" alt="Tủ đồ màu trung tính"></div>
+<div class="copy">
+<div class="eyebrow">Mộc Studio &nbsp; / &nbsp; Bộ sưu tập 01</div>
+<h1>Miền <i>gió</i></h1><p>Những lớp vải nhẹ, những gam màu của đất.</p>
+<a class="btn" href="#collection">Khám phá bộ sưu tập <svg><use href="#arr"/></svg></a>
+</div>
+<div class="slides">
 <button aria-label="Ảnh trước"><svg style="transform:rotate(180deg)"><use href="#arr"/></svg></button>
-<button aria-label="Ảnh tiếp theo"><svg><use href="#arr"/></svg></button></div>
+<output>01</output><div class="rail"><div></div></div>03
+<button aria-label="Ảnh tiếp theo"><svg><use href="#arr"/></svg></button>
+<button aria-label="Tạm dừng trình chiếu" class="pause">Ⅱ</button>
+</div>
+{% for p in products %}{% if p.sku == 'M11' %}<button class="pin" data-show="M11"><b>＋</b> Xem áo khoác</button>{% endif %}{% endfor %}
 </div>{% endif %}
 <div id="collection">
 <div class="bar"><h2>{% if q %}Kết quả cho “{{q}}”{% else %}Bộ sưu tập{% endif %} <sup>{{products|length}}</sup></h2>
@@ -18,7 +27,15 @@
 <div class="filters"><a class="{% if not category %}active{% endif %}" href="/?q={{q|urlencode}}&sort={{sort}}#collection">Tất cả</a>
 {% for c in categories %}<a class="{% if c.slug == category %}active{% endif %}" href="/?category={{c.slug}}&q={{q|urlencode}}&sort={{sort}}#collection">{{c}}</a>{% endfor %}</div>
 <div class="grid">{% for p in products %}
-<a class="product" href="/products/{{p.sku}}/"><div class="photo"><img src="{{p.image.url}}" alt="{{p.name}}">{% if not p.stock %}<em>Hết hàng</em>{% endif %}<span>Xem chi tiết ↗</span></div>
-<h3>{{p.name}}</h3>{{p.price|vnd}} ₫</a>
+<div class="tile" data-sku="{{p.sku}}" data-description="{{p.description}}" data-stock="{{p.stock}}"><a class="product" href="/products/{{p.sku}}/"><div class="photo"><img src="{{p.image.url}}" alt="{{p.name}}">{% if not p.stock %}<em>Hết hàng</em>{% endif %}</div>
+<h3>{{p.name}}</h3><div class="price">{{p.price|vnd}} ₫</div></a><button class="quick" aria-label="Xem nhanh {{p.name}}" data-show="{{p.sku}}">＋</button></div>
 {% empty %}<p>Không có sản phẩm phù hợp. <a href="/">Xóa lọc</a></p>{% endfor %}</div></div>
+<dialog id="drawer" aria-labelledby="item-name">
+<div class="drawer-head">Xem nhanh<button aria-label="Đóng" class="close">×</button></div>
+<img class="preview" alt=""><h2 id="item-name"></h2><div class="cost"></div><p class="description"></p>
+<form method="post" action="/cart/items/">{% csrf_token %}<input type="hidden" name="sku">
+<div class="quantity"><button type="button" aria-label="Giảm số lượng">−</button><input type="number" name="quantity" aria-label="Số lượng" min="1" value="1" readonly><button type="button" aria-label="Tăng số lượng">+</button></div>
+<button type="submit">Thêm vào giỏ</button></form>
+<p role="alert"></p><a class="more">Xem chi tiết ↗</a></dialog>
+<div class="toast" role="status">Đã thêm vào giỏ <a href="/cart/">Xem giỏ hàng →</a></div>
 {% endblock %}
