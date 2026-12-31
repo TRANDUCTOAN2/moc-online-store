@@ -1,0 +1,4 @@
+{
+  "builds": [{"src":"api/index.py","use":"@vercel/python","config":{"includeFiles":"{templates,static,catalog,cart,staff,orders,config}/**/*"}}],
+  "routes":[{"src":"/(.*)","dest":"/api/index.py"}]
+}
