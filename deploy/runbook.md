@@ -1,0 +1,8 @@
+# Vận hành
+
+1. Chạy theo quickstart với PostgreSQL riêng. Trên Linux dùng biến môi trường DATABASE_URL, SECRET_KEY, TRACKING_SIGNING_KEY, STORE_HOSTS (danh sách host phân cách bằng dấu phẩy), SHIPPING_FEE_VND và DJANGO_SETTINGS_MODULE=config.production. Tạo hai khóa ngẫu nhiên riêng trong kho bí mật, sao lưu khóa ký theo chính sách nội bộ. Dùng ổ bền vững cho media. Chỉ seed_demo ở môi trường thử.
+2. Trước migration, tạm dừng ghi, chạy deploy/backup.sh với đường dẫn mới bên ngoài thư mục public. Cần PostgreSQL client 17. Bảo vệ bản sao, mã hóa nơi lưu. Kiểm tra khôi phục với RESTORE_URL trỏ cơ sở dữ liệu trống cách ly và deploy/restore.sh THU_MUC_BACKUP THU_MUC_MOI. So sánh mã đơn, số tiền, tồn và ảnh.
+3. Chạy python manage.py migrate, collectstatic --noinput và check --deploy. Xác minh tương thích phiên bản trước. Chạy gunicorn config.wsgi -b 127.0.0.1:8100 -w 2 dưới trình quản lý dịch vụ.
+4. Nginx mẫu dùng 127.0.0.1:8443. Chỉnh alias theo đường dẫn kho, đặt nginx.conf và tls.crt, tls.key trong thư mục riêng. Dùng nginx -e stderr -p /duong-dan/ -t -c nginx.conf rồi chạy lại bỏ -t. Thay chứng chỉ thử bằng chứng chỉ hợp lệ, cấu hình tên miền và HTTPS trước khi mở bán. Không công khai cổng Gunicorn. Chưa đăng ký HSTS preload.
+5. Theo dõi metrics.log bằng deploy/monitor.sh /duong-dan/metrics.log. Kết nối mã thoát 1 vào hệ thống cảnh báo của cửa hàng. Kiểm tra thời gian chờ bằng pg_stat_activity và pg_locks trên PostgreSQL, theo dõi mã 409 và 5xx. Không đưa địa chỉ, token hay tham số biểu mẫu vào nhật ký.
+6. Sau nghiệm thu và xác nhận dữ liệu thật, đặt một đơn kiểm soát, hủy, đối chiếu kho và mở bán. Nếu phát sinh sai lệch, dừng nhận đơn, giữ bản ghi mới, quay lại ứng dụng tương thích và đối soát. Không ghi đè dữ liệu mới bằng bản sao cũ.

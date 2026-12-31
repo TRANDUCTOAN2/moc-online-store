@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<h1>Giỏ hàng</h1>{% if error %}<p role="alert">{{error}}</p>{% endif %}{% include "cart/lines.html" with edit=True %}<form method="post" action="/checkout/review/">{% csrf_token %}<button {% if not lines %}disabled{% endif %}>Đặt hàng</button> <a href="/">Tiếp tục mua</a></form>{% endblock %}

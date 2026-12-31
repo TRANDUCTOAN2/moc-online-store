@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% load money %}{% block content %}<h1>Đặt hàng thành công</h1><section>Mã đơn {{order.code}}<h2>Thu khi giao {{order.total|vnd}} ₫</h2><p>Hãy lưu liên kết này để kiểm tra trạng thái đơn.</p><a class="btn" href="{{url}}">Tra cứu đơn hàng</a></section>{% endblock %}

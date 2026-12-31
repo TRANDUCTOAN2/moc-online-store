@@ -1,0 +1,1 @@
+{% load money %}<section><b>{{order.get_status_display}}</b><p>Mã đơn {{order.code}}</p>{% for x in order.lines.all %}<p>{{x.name}} · {{x.price|vnd}} ₫ × {{x.quantity}}</p>{% endfor %}Phí giao {{order.fee|vnd}} ₫<h2>Tổng cộng {{order.total|vnd}} ₫</h2></section>

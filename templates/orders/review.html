@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<h1>Xác nhận đơn hàng</h1>{% include "cart/lines.html" %}<p>Thanh toán khi nhận hàng (COD)</p><form method="post">{% csrf_token %}{{form.as_p}}<button>Xác nhận mua</button></form>{% endblock %}

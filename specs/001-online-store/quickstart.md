@@ -1,10 +1,10 @@
 # Hướng dẫn chạy thử và nghiệm thu
 
-Đây là quy trình dự kiến sau khi có mã nguồn. Hiện chưa có ứng dụng để chạy.
+Quy trình chạy bản thử tại máy phát triển. Không dùng dữ liệu thật.
 
 ## Chuẩn bị
 
-Tại thư mục gốc dự án, dùng Python 3.12 và PostgreSQL 17 riêng cho thử nghiệm. Cấu hình DATABASE_URL, SECRET_KEY, TRACKING_SIGNING_KEY và SHIPPING_FEE_VND=25000. Các lệnh dưới đây là giao diện công cụ dự kiến của M0.
+Tại thư mục gốc dự án, dùng Python 3.12 và PostgreSQL 17 riêng cho thử nghiệm. Cấu hình DATABASE_URL, SECRET_KEY, TRACKING_SIGNING_KEY và SHIPPING_FEE_VND=25000. Có thể chạy docker compose up -d trước khi dùng cấu hình PostgreSQL mặc định. Đặt biến môi trường bằng cách export trong shell.
 
 ```bash
 python -m venv .venv
@@ -14,6 +14,7 @@ python -m playwright install chromium
 python manage.py migrate
 python manage.py seed_demo
 python manage.py createsuperuser
+python manage.py setup_staff
 pytest
 python manage.py runserver
 ```
