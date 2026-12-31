@@ -1,1 +1,5 @@
-{% extends "base.html" %}{% block content %}<h1>Xác nhận đơn hàng</h1>{% include "cart/lines.html" %}<p>Thanh toán khi nhận hàng (COD)</p><form method="post">{% csrf_token %}{{form.as_p}}<button>Xác nhận mua</button></form>{% endblock %}
+{% extends "base.html" %}{% block content %}
+<a href="/cart/">← Quay lại giỏ hàng</a>
+<div class="checkout"><div><h1>Xác nhận đơn hàng</h1>
+{% include "cart/lines.html" %}{% include "cart/totals.html" %}</div>
+<form class="panel" method="post"><h2>Thông tin giao hàng</h2>{% csrf_token %}{{form.as_p}}<p>Thanh toán khi nhận hàng (COD)</p><button>Xác nhận mua</button></form></div>{% endblock %}

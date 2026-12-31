@@ -6,14 +6,22 @@ from .models import Category, Product
 def index(r):
     q = r.GET.get("q", "").strip()
     category = r.GET.get("category", "")
-    products = Product.objects.filter(visible=True, name__icontains=q).order_by("id")
+    sort = r.GET.get("sort", "")
+    ordering = {"asc": "price", "desc": "-price", "name": "name"}.get(sort, "id")
+    products = Product.objects.filter(visible=True, name__icontains=q).order_by(
+        ordering, "id"
+    )
     if category:
         products = products.filter(category__slug=category)
     return render(
         r,
         "catalog/list.html",
         dict(
-            products=products, categories=Category.objects.all(), q=q, category=category
+            sort=sort,
+            products=products,
+            categories=Category.objects.all(),
+            q=q,
+            category=category,
         ),
     )
 

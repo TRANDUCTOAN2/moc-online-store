@@ -1,5 +1,24 @@
 {% extends "base.html" %}{% load money %}{% block content %}
-{% if not q and not category %}<div class="hero"><div><b> MỘC STUDIO &nbsp; / &nbsp; 01</b><h1>Chất riêng<br>mỗi ngày.</h1><a class="btn" href="#collection">Khám phá ngay &nbsp; ↗</a></div></div>{% endif %}
-<div class="row bar" id="collection"><h2>Bộ sưu tập</h2><form class="search"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input name="q" value="{{q}}" aria-label="Tìm sản phẩm" placeholder="Tìm sản phẩm…"><input type="hidden" name="category" value="{{category}}"></form></div>
-<div class="filters"><a class="{% if not category %}active{% endif %}" href="/?q={{q|urlencode}}#collection">Tất cả</a>{% for c in categories %}<a class="{% if c.slug == category %}active{% endif %}" href="/?category={{c.slug}}&q={{q|urlencode}}#collection">{{c}}</a>{% endfor %}</div>
-<div class="grid">{% for p in products %}<a class="product" href="/products/{{p.sku}}/"><img src="{{p.image.url}}" alt="{{p.name}}"><h3>{{p.name}}</h3>{{p.price|vnd}} ₫ {% if not p.stock %} · Hết hàng{% endif %}</a>{% empty %}<p>Không có sản phẩm phù hợp. <a href="/">Xóa lọc</a></p>{% endfor %}</div>{% endblock %}
+{% if not q and not category %}
+<div class="hero" data-slide="0">
+<div class="copy"><div class="eyebrow">Bộ sưu tập mới</div>
+<h1>Nét riêng<br><i>mỗi ngày</i></h1>
+<a class="btn" href="#collection">Khám phá ngay <svg><use href="#arr"/></svg></a></div>
+<div class="slides"><output>01 / 02</output>
+<button aria-label="Ảnh trước"><svg style="transform:rotate(180deg)"><use href="#arr"/></svg></button>
+<button aria-label="Ảnh tiếp theo"><svg><use href="#arr"/></svg></button></div>
+</div>{% endif %}
+<div id="collection">
+<div class="bar"><h2>{% if q %}Kết quả cho “{{q}}”{% else %}Bộ sưu tập{% endif %} <sup>{{products|length}}</sup></h2>
+<form method="get" action="/#collection">
+<input type="hidden" name="category" value="{{category}}"><input type="hidden" name="q" value="{{q}}">
+<select aria-label="Sắp xếp sản phẩm" name="sort" onchange="this.form.submit()">
+<option value="">Sắp xếp</option><option value="asc" {% if sort == "asc" %}selected{% endif %}>Giá tăng dần</option>
+<option value="desc" {% if sort == "desc" %}selected{% endif %}>Giá giảm dần</option><option value="name" {% if sort == "name" %}selected{% endif %}>Tên A–Z</option></select></form></div>
+<div class="filters"><a class="{% if not category %}active{% endif %}" href="/?q={{q|urlencode}}&sort={{sort}}#collection">Tất cả</a>
+{% for c in categories %}<a class="{% if c.slug == category %}active{% endif %}" href="/?category={{c.slug}}&q={{q|urlencode}}&sort={{sort}}#collection">{{c}}</a>{% endfor %}</div>
+<div class="grid">{% for p in products %}
+<a class="product" href="/products/{{p.sku}}/"><div class="photo"><img src="{{p.image.url}}" alt="{{p.name}}">{% if not p.stock %}<em>Hết hàng</em>{% endif %}<span>Xem chi tiết ↗</span></div>
+<h3>{{p.name}}</h3>{{p.price|vnd}} ₫</a>
+{% empty %}<p>Không có sản phẩm phù hợp. <a href="/">Xóa lọc</a></p>{% endfor %}</div></div>
+{% endblock %}

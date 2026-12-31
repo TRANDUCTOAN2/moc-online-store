@@ -1,3 +1,8 @@
-{% load money %}{% for x in lines %}<article><b>{{x.name}}</b> · {{x.price|vnd}} ₫ × {{x.quantity}} = {{x.amount|vnd}} ₫
-{% if edit %}<form class="row" method="post" action="/cart/items/">{% csrf_token %}<input name="sku" type="hidden" value="{{x.sku}}"><input aria-label="Số lượng" name="quantity" type="number" min="1" value="{{x.quantity}}"><button name="action" value="set">Cập nhật</button><button formnovalidate name="action" value="remove">Xóa</button></form>{% endif %}</article>{% empty %}Giỏ hàng trống.{% endfor %}
-<p>Tiền hàng {{subtotal|vnd}} ₫ · Phí giao {{fee|vnd}} ₫</p><h2>Tổng cộng {{total|vnd}} ₫</h2>
+{% load money %}
+{% for x in lines %}<div class="line">
+{% if x.image %}<img src="{{x.image}}" alt="">{% endif %}
+<div><h3>{{x.name}}</h3>{{x.price|vnd}} ₫ × {{x.quantity}} <strong style="float:right">{{x.amount|vnd}} ₫</strong>
+{% if edit %}<form class="row" method="post" action="/cart/items/">{% csrf_token %}
+<input name="sku" type="hidden" value="{{x.sku}}"><input aria-label="Số lượng" name="quantity" type="number" min="1" value="{{x.quantity}}">
+<button name="action" value="set">Cập nhật</button><button formnovalidate name="action" value="remove">Xóa</button></form>{% endif %}</div></div>
+{% empty %}<p>Giỏ hàng của bạn đang trống.</p>{% endfor %}

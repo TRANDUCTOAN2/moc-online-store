@@ -21,6 +21,7 @@ def summary(cart):
             dict(
                 id=p.pk,
                 sku=p.sku,
+                image=p.image.url,
                 name=p.name,
                 quantity=item.quantity,
                 price=p.price,

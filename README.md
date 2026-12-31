@@ -17,3 +17,5 @@ MỘC, nội dung, giá, mức phí 25.000 đồng và tồn là ví dụ. Ảnh
 - [8.jpg](https://images.unsplash.com/photo-1585386959984-a4155224a1ad)
 - [9.jpg](https://images.unsplash.com/photo-1523381210434-271e8be1f52b)
 - [10.jpg](https://images.unsplash.com/photo-1576566588028-4147f3842f27)
+
+Ảnh bìa từ Unsplash · [campaign](https://images.unsplash.com/photo-1483985988355-763728e1935b) · [studio](https://images.unsplash.com/photo-1490481651871-ab68de25d43d).

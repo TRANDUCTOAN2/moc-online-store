@@ -132,3 +132,4 @@ MEDIA_ROOT = BASE_DIR / "media"
 MEDIA_URL = "/media/"
 ALLOWED_HOSTS = ["*"]
 MIDDLEWARE.insert(0, "config.http.Private")
+TEMPLATES[0]["OPTIONS"]["context_processors"].append("catalog.context.storefront")
